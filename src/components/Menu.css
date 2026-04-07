@@ -1,0 +1,95 @@
+.menu-section {
+  background-color: #fff;
+}
+
+.menu-intro {
+  text-align: center;
+  color: var(--text-muted);
+  margin-top: -30px;
+  margin-bottom: 40px;
+  font-style: italic;
+}
+
+.menu-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 50px;
+}
+
+.menu-tab {
+  background: transparent;
+  border: 1px solid #ddd;
+  padding: 10px 24px;
+  border-radius: 30px;
+  color: var(--text-dark);
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.menu-tab:hover, .menu-tab.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 60px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.menu-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-item-header {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 8px;
+}
+
+.menu-item-name {
+  font-size: 1.2rem;
+  color: var(--primary);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.menu-item-dots {
+  flex-grow: 1;
+  border-bottom: 1px dotted #ccc;
+  margin: 0 15px 6px;
+}
+
+.menu-item-price {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.menu-item-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.menu-action {
+  text-align: center;
+  margin-top: 60px;
+}
+
+.block-fade-in {
+  animation: fadeIn 0.5s ease;
+}
+
+@media (max-width: 768px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
