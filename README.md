@@ -1,16 +1,38 @@
-# React + Vite
+# Athena Website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project is configured to build as a static website that can be hosted on any static hosting provider.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Install dependencies:
 
-## React Compiler
+```bash
+npm install
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+2. Start development server:
 
-## Expanding the ESLint configuration
+```bash
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Build static files
+
+```bash
+npm run build
+```
+
+The static output is generated in the `dist` folder.
+
+## Deploy to static hosting
+
+1. Build the project: `npm run build`
+2. Upload the contents of `dist` to your hosting root directory (or publish `dist` directly if your host supports selecting a publish folder).
+3. If your hosting provider asks for a build configuration, use:
+	- Build command: `npm run build`
+	- Publish directory: `dist`
+
+## Why this works for hosting
+
+- Vite produces plain static assets (HTML, CSS, JS, images) in `dist`.
+- The project uses relative asset paths so it can work from root domains and subfolders.

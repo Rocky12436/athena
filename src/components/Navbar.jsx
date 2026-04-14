@@ -10,9 +10,27 @@ const Navbar = () => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
+
+    const handleResize = () => {
+      if (window.innerWidth > 900) {
+        setMobileMenuOpen(false);
+      }
+    };
+
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleResize);
+    };
   }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenuOpen]);
 
   const toggleMenu = () => setMobileMenuOpen(!mobileMenuOpen);
 
@@ -23,6 +41,13 @@ const Navbar = () => {
           <a href="#home">Athena <span>Lounge & Bar</span></a>
         </div>
 
+        <button
+          type="button"
+          className={`nav-backdrop ${mobileMenuOpen ? 'active' : ''}`}
+          onClick={() => setMobileMenuOpen(false)}
+          aria-label="Close menu"
+        ></button>
+
         <div className={`nav-links ${mobileMenuOpen ? 'active' : ''}`}>
           <a href="#home" onClick={() => setMobileMenuOpen(false)}>Home</a>
           <a href="#menu" onClick={() => setMobileMenuOpen(false)}>Menu</a>
@@ -32,9 +57,15 @@ const Navbar = () => {
           <a href="#reservations" className="btn nav-btn" onClick={() => setMobileMenuOpen(false)}>Reserve a Table</a>
         </div>
 
-        <div className="mobile-toggle" onClick={toggleMenu}>
+        <button
+          type="button"
+          className="mobile-toggle"
+          onClick={toggleMenu}
+          aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={mobileMenuOpen}
+        >
           {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
-        </div>
+        </button>
       </div>
     </nav>
   );

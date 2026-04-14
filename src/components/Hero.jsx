@@ -13,7 +13,7 @@ const Hero = () => {
         <p>Where tradition meets modern gastronomy. Discover our unique blend of exquisite Indian and Chinese cuisines in an upscale, inviting atmosphere.</p>
         <div className="hero-buttons">
           <a href="#menu" className="btn">View Menu</a>
-          <a href="#reservations" className="btn btn-outline" style={{ borderColor: '#fff', color: '#fff' }}>Make a Reservation</a>
+          <a href="#reservations" className="btn btn-outline hero-secondary-btn">Make a Reservation</a>
         </div>
       </div>
     </section>

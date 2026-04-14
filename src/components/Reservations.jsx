@@ -33,9 +33,9 @@ const Reservations = () => {
           
           <div className="form-group">
             <label>Number of Guests</label>
-            <select required>
+            <select defaultValue="2" required>
               <option value="1">1 Person</option>
-              <option value="2" selected>2 People</option>
+              <option value="2">2 People</option>
               <option value="3">3 People</option>
               <option value="4">4 People</option>
               <option value="5+">5+ People</option>
